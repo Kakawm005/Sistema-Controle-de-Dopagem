@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: db_SistemaControleDopagem
+      MYSQL_USER: demonstracao
+      MYSQL_PASSWORD: dopagem-demo
+      MYSQL_ROOT_PASSWORD: dopagem-root-local
+    ports:
+      - "127.0.0.1:${DOPAGEM_DB_PORT:-3307}:3306"
+    volumes:
+      - dados_mysql:/var/lib/mysql
+      - ./sql/Tabelas.sql:/docker-entrypoint-initdb.d/01-tabelas.sql:ro
+      - ./sql/dados.sql:/docker-entrypoint-initdb.d/02-dados.sql:ro
+      - ./sql/consultas.sql:/consultas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1 FROM teste LIMIT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  dados_mysql:

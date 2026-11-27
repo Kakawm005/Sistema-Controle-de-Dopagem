@@ -1,4 +1,6 @@
-CREATE DATABASE db_SistemaControleDopagem;
+SET NAMES utf8mb4;
+
+CREATE DATABASE IF NOT EXISTS db_SistemaControleDopagem CHARACTER SET utf8mb4;
 
 USE db_SistemaControleDopagem;
 
